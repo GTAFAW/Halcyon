@@ -30,7 +30,7 @@ import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Copy
+import top.yukonga.miuix.kmp.icon.glass.Copy
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
@@ -123,7 +123,7 @@ internal fun AppLogDetailSheet(
             entry?.let {
                 IconButton(onClick = { onCopy(it) }) {
                     Icon(
-                        imageVector = MiuixIcons.Regular.Copy,
+                        imageVector = MiuixIcons.Glass.Copy,
                         contentDescription = stringResource(R.string.logs_copy_action)
                     )
                 }

@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Play
+import top.yukonga.miuix.kmp.icon.glass.Play
 
 @Composable
 fun AppleStylePlayButton(
@@ -35,7 +35,7 @@ fun AppleStylePlayButton(
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Icon(
-            imageVector = MiuixIcons.Regular.Play,
+            imageVector = MiuixIcons.Glass.Play,
             contentDescription = null,
             tint = Color.Black.copy(alpha = 0.78f),
             modifier = Modifier.size(18.dp)

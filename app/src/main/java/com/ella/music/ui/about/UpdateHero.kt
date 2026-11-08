@@ -45,9 +45,9 @@ import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.basic.ArrowRight
-import top.yukonga.miuix.kmp.icon.basic.Check
-import top.yukonga.miuix.kmp.icon.extended.Refresh
+import top.yukonga.miuix.kmp.icon.glass.ChevronForward
+import top.yukonga.miuix.kmp.icon.glass.Ok
+import top.yukonga.miuix.kmp.icon.glass.Refresh
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
@@ -94,7 +94,7 @@ internal fun HyperOsNoUpdateView(
                     )
 
                     Icon(
-                        imageVector = MiuixIcons.Regular.Refresh,
+                        imageVector = MiuixIcons.Glass.Refresh,
                         contentDescription = null,
                         modifier = Modifier
                             .size(15.dp)
@@ -136,7 +136,7 @@ internal fun HyperOsNoUpdateView(
                             fontWeight = FontWeight.Medium
                         )
                         Icon(
-                            imageVector = MiuixIcons.Basic.ArrowRight,
+                            imageVector = MiuixIcons.Glass.ChevronForward,
                             contentDescription = null,
                             modifier = Modifier.size(12.dp),
                             tint = linkColor
@@ -293,7 +293,7 @@ internal fun HyperOsChangelogCard(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = MiuixIcons.Basic.Check,
+                        imageVector = MiuixIcons.Glass.Ok,
                         contentDescription = null,
                         modifier = Modifier.size(13.dp),
                         tint = MiuixTheme.colorScheme.primary

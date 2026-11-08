@@ -59,8 +59,8 @@ import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Download
-import top.yukonga.miuix.kmp.icon.extended.More
+import top.yukonga.miuix.kmp.icon.glass.Download
+import top.yukonga.miuix.kmp.icon.glass.More
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
@@ -360,7 +360,7 @@ fun SongItem(
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
-                                imageVector = MiuixIcons.Regular.More,
+                                imageVector = MiuixIcons.Glass.More,
                                 contentDescription = stringResource(R.string.player_quick_more),
                                 tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                                 modifier = Modifier.size(18.dp)
@@ -388,7 +388,7 @@ fun SongItem(
                     label = stringResource(R.string.online_mv),
                     contentDescription = onlineMusicVideoDescription,
                     color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-                    onClick = { MusicVideoLauncher.openNetease(context, song, Uri.parse(url).getQueryParameter("id").orEmpty()) }
+                    onClick = { MusicVideoLauncher.openOnline(context, song, url) }
                 )
                 Spacer(modifier = Modifier.width(8.dp))
             }
@@ -423,7 +423,7 @@ fun SongItem(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = MiuixIcons.Regular.Download,
+                    imageVector = MiuixIcons.Glass.Download,
                     contentDescription = stringResource(R.string.player_download_lx_song),
                     tint = MiuixTheme.colorScheme.primary,
                     modifier = Modifier.size(18.dp)
@@ -457,7 +457,7 @@ fun SongItem(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = MiuixIcons.Regular.More,
+                    imageVector = MiuixIcons.Glass.More,
                     contentDescription = stringResource(R.string.player_quick_more),
                     tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     modifier = Modifier.size(20.dp)

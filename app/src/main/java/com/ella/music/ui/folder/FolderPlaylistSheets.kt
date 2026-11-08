@@ -63,7 +63,7 @@ import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.Switch
 import top.yukonga.miuix.kmp.basic.PopupPositionProvider
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Ok
+import top.yukonga.miuix.kmp.icon.glass.Ok
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
@@ -123,6 +123,7 @@ fun LinkToFolderPlaylistSheet(
                     onQueryChange = { query = it },
                     placeholder = stringResource(R.string.common_search),
                     onSearch = {},
+                    autoFocus = false,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Row(
@@ -173,8 +174,7 @@ fun LinkToFolderPlaylistSheet(
                                 ),
                                 selectedMode = sortMode,
                                 onSelect = { sortMode = it }
-                            ),
-                            alignment = PopupPositionProvider.Align.Start
+                            )
                         ) {
                             LinkFolderPlaylistChip(
                                 text = stringResource(R.string.common_sort) + ": " + stringResource(sortMode.labelRes),
@@ -477,7 +477,7 @@ internal fun FolderPlaylistEditorSheet(
                 onClick = { onSave(target, draftName, selectedFolders.toList()) }
             ) {
                 Icon(
-                    imageVector = MiuixIcons.Regular.Ok,
+                    imageVector = MiuixIcons.Glass.Ok,
                     contentDescription = stringResource(R.string.common_save),
                     tint = MiuixTheme.colorScheme.onSurface,
                     modifier = Modifier.size(24.dp)

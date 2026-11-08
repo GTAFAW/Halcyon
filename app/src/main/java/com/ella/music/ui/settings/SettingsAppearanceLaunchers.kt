@@ -38,7 +38,7 @@ import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Ok
+import top.yukonga.miuix.kmp.icon.glass.Ok
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
@@ -174,7 +174,7 @@ internal fun rememberAppearanceImagePicker(
                         }
                     ) {
                         top.yukonga.miuix.kmp.basic.Icon(
-                            imageVector = top.yukonga.miuix.kmp.icon.MiuixIcons.Regular.Ok,
+                            imageVector = top.yukonga.miuix.kmp.icon.MiuixIcons.Glass.Ok,
                             contentDescription = androidx.compose.ui.res.stringResource(R.string.common_save),
                             tint = top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.primary
                         )

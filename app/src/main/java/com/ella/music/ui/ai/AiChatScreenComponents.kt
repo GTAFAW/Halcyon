@@ -29,9 +29,9 @@ import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Add
-import top.yukonga.miuix.kmp.icon.extended.Back
-import top.yukonga.miuix.kmp.icon.extended.Messages
+import top.yukonga.miuix.kmp.icon.glass.Add
+import com.ella.music.ui.components.GlassChevronBackwardIcon
+import top.yukonga.miuix.kmp.icon.glass.Messages
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
@@ -47,7 +47,7 @@ internal fun AiChatTopBar(
     ) {
         IconButton(onClick = onBack) {
             Icon(
-                imageVector = MiuixIcons.Regular.Back,
+                imageVector = GlassChevronBackwardIcon,
                 contentDescription = stringResource(R.string.common_back),
                 tint = MiuixTheme.colorScheme.onBackground,
                 modifier = Modifier.size(24.dp)
@@ -123,7 +123,7 @@ private fun AiChatNewSessionChip(onClick: () -> Unit) {
         horizontalPadding = 12.dp
     ) { contentColor ->
         Icon(
-            imageVector = MiuixIcons.Regular.Add,
+            imageVector = MiuixIcons.Glass.Add,
             contentDescription = stringResource(R.string.ai_chat_new_session),
             tint = contentColor,
             modifier = Modifier.size(16.dp)
@@ -173,7 +173,7 @@ internal fun AiChatEmptyState(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Icon(
-            imageVector = MiuixIcons.Regular.Messages,
+            imageVector = MiuixIcons.Glass.Messages,
             contentDescription = null,
             tint = MiuixTheme.colorScheme.onSurfaceVariantSummary.copy(alpha = 0.78f),
             modifier = Modifier.size(24.dp)

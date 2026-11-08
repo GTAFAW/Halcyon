@@ -54,7 +54,7 @@ import kotlin.math.roundToInt
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Close
+import top.yukonga.miuix.kmp.icon.glass.Close
 
 /**
  * Process-wide performance tracking singleton that maintains the [FramePerformanceSampler]
@@ -326,7 +326,7 @@ internal fun PerformanceFloatingToolbarContent(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = MiuixIcons.Regular.Close,
+                imageVector = MiuixIcons.Glass.Close,
                 contentDescription = "关闭",
                 tint = Color(0xCCFFFFFF),
                 modifier = Modifier.size(13.dp)

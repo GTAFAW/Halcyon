@@ -24,7 +24,7 @@ import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Link
+import top.yukonga.miuix.kmp.icon.glass.Link
 
 private data class AppShortcutPreferenceItem(
     val id: String,
@@ -106,6 +106,11 @@ internal fun SettingsAppShortcutsPreference(
             stringResource(R.string.settings_library_tile_lyricist_summary)
         ),
         AppShortcutPreferenceItem(
+            SettingsManager.APP_SHORTCUT_PRODUCERS,
+            stringResource(R.string.category_producer),
+            stringResource(R.string.settings_library_tile_producer_summary)
+        ),
+        AppShortcutPreferenceItem(
             SettingsManager.APP_SHORTCUT_ANALYTICS,
             stringResource(R.string.settings_library_tile_analytics),
             stringResource(R.string.settings_library_tile_analytics_summary)
@@ -165,7 +170,7 @@ internal fun SettingsAppShortcutsPreference(
         endActions = {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = MiuixIcons.Regular.Link,
+                    imageVector = MiuixIcons.Glass.Link,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     modifier = Modifier.padding(end = 6.dp)

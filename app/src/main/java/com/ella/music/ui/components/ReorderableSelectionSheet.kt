@@ -41,9 +41,8 @@ import top.yukonga.miuix.kmp.basic.IconButton
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.basic.Check
-import top.yukonga.miuix.kmp.icon.extended.Close
-import top.yukonga.miuix.kmp.icon.extended.Ok
+import top.yukonga.miuix.kmp.icon.glass.Close
+import top.yukonga.miuix.kmp.icon.glass.Ok
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 data class ReorderableSelectionItem(
@@ -71,7 +70,7 @@ fun XiaomiCircleCheckbox(
     ) {
         if (checked) {
             Icon(
-                imageVector = MiuixIcons.Basic.Check,
+                imageVector = MiuixIcons.Glass.Ok,
                 contentDescription = null,
                 tint = Color.White,
                 modifier = Modifier.size(16.dp)
@@ -130,7 +129,7 @@ fun ReorderableSelectionSheet(
             ) {
                 IconButton(onClick = onDismissRequest) {
                     Icon(
-                        imageVector = MiuixIcons.Regular.Close,
+                        imageVector = MiuixIcons.Glass.Close,
                         contentDescription = stringResource(R.string.common_cancel),
                         tint = MiuixTheme.colorScheme.onSurface,
                         modifier = Modifier.size(24.dp)
@@ -162,7 +161,7 @@ fun ReorderableSelectionSheet(
                     }
                 ) {
                     Icon(
-                        imageVector = MiuixIcons.Regular.Ok,
+                        imageVector = MiuixIcons.Glass.Ok,
                         contentDescription = stringResource(R.string.common_save),
                         tint = MiuixTheme.colorScheme.primary,
                         modifier = Modifier.size(24.dp)

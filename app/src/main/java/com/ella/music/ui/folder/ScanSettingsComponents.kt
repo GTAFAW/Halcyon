@@ -43,6 +43,7 @@ import com.ella.music.ui.components.EllaMiuixDialog
 import com.ella.music.ui.components.EllaMiuixDialogActions
 import com.ella.music.ui.components.FolderOutlineIcon
 import com.ella.music.ui.components.ScanRefreshIconButton
+import com.ella.music.ui.components.SettingsEditSheet
 import com.ella.music.ui.components.LocalSettingsCardFrosting
 import com.ella.music.ui.components.frostedCardColor
 import com.ella.music.ui.components.frostedCardModifier
@@ -51,12 +52,14 @@ import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.basic.ArrowRight
-import top.yukonga.miuix.kmp.icon.basic.Check
-import top.yukonga.miuix.kmp.icon.extended.Close
-import top.yukonga.miuix.kmp.icon.extended.Delete
-import top.yukonga.miuix.kmp.icon.extended.Folder
+import top.yukonga.miuix.kmp.icon.glass.ChevronForward
+import top.yukonga.miuix.kmp.icon.glass.Ok
+import top.yukonga.miuix.kmp.icon.glass.Add
+import top.yukonga.miuix.kmp.icon.glass.Close
+import top.yukonga.miuix.kmp.icon.glass.Delete
+import top.yukonga.miuix.kmp.icon.glass.FolderOutline
 import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.preference.SwitchPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -248,7 +251,7 @@ internal fun UsbFoldersCard(
                     }
                     IconButton(onClick = { onRemove(uri) }) {
                         Icon(
-                            imageVector = MiuixIcons.Regular.Close,
+                            imageVector = MiuixIcons.Glass.Close,
                             contentDescription = stringResource(R.string.common_remove),
                             tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                             modifier = Modifier.size(20.dp)
@@ -347,7 +350,7 @@ internal fun SavedScanFoldersCard(
                     }
                     IconButton(onClick = { onRemove(folder) }) {
                         Icon(
-                            imageVector = MiuixIcons.Regular.Close,
+                            imageVector = MiuixIcons.Glass.Close,
                             contentDescription = stringResource(R.string.common_remove),
                             tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                             modifier = Modifier.size(20.dp)
@@ -381,7 +384,7 @@ internal fun FolderVisibilityCheckbox(
     ) {
         if (checked) {
             Icon(
-                imageVector = MiuixIcons.Basic.Check,
+                imageVector = MiuixIcons.Glass.Ok,
                 contentDescription = stringResource(R.string.folder_show_folder),
                 tint = MiuixTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(18.dp)
@@ -419,7 +422,7 @@ internal fun BlockedFoldersEntryCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Icon(
-                imageVector = MiuixIcons.Regular.Folder,
+                imageVector = MiuixIcons.Glass.FolderOutline,
                 contentDescription = null,
                 tint = MiuixTheme.colorScheme.primary,
                 modifier = Modifier.size(28.dp)
@@ -440,7 +443,7 @@ internal fun BlockedFoldersEntryCard(
             }
 
             Icon(
-                imageVector = MiuixIcons.Basic.ArrowRight,
+                imageVector = MiuixIcons.Glass.ChevronForward,
                 contentDescription = null,
                 tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 modifier = Modifier.size(20.dp)
@@ -507,14 +510,38 @@ internal fun BlockedFoldersDialog(
     folders: List<String>,
     onDismiss: () -> Unit,
     onRemove: (String) -> Unit,
-    onClear: () -> Unit
+    onClear: () -> Unit,
+    onAdd: (String) -> Unit
 ) {
+    var addOpen by remember { mutableStateOf(false) }
     EllaMiuixBottomSheet(
         show = true,
         title = stringResource(R.string.folder_blocked_folders),
         onDismissRequest = onDismiss
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .combinedClickable(onClick = { addOpen = true })
+                    .padding(vertical = 10.dp, horizontal = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Icon(
+                    imageVector = MiuixIcons.Glass.Add,
+                    contentDescription = null,
+                    tint = MiuixTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp)
+                )
+                Text(
+                    text = stringResource(R.string.folder_blocked_add),
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = MiuixTheme.colorScheme.primary
+                )
+            }
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -535,7 +562,7 @@ internal fun BlockedFoldersDialog(
                         )
                         IconButton(onClick = { onRemove(folder) }) {
                             Icon(
-                                imageVector = MiuixIcons.Regular.Delete,
+                                imageVector = MiuixIcons.Glass.Delete,
                                 contentDescription = stringResource(R.string.common_remove),
                                 tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                                 modifier = Modifier.size(20.dp)
@@ -551,6 +578,28 @@ internal fun BlockedFoldersDialog(
                 ),
                 modifier = Modifier.padding(top = 12.dp)
             )
+        }
+    }
+    if (addOpen) {
+        var path by remember { mutableStateOf("") }
+        SettingsEditSheet(
+            show = true,
+            title = stringResource(R.string.folder_blocked_add),
+            saveEnabled = path.isNotBlank(),
+            onDismissRequest = { addOpen = false },
+            onSave = {
+                onAdd(path.trim())
+                addOpen = false
+            }
+        ) {
+            Column(modifier = Modifier.padding(horizontal = 16.dp)) {
+                TextField(
+                    value = path,
+                    onValueChange = { path = it },
+                    label = stringResource(R.string.folder_blocked_add_hint),
+                    singleLine = true
+                )
+            }
         }
     }
 }

@@ -10,39 +10,39 @@ import androidx.compose.ui.unit.dp
 import com.ella.music.data.ActionMenuIds
 import com.ella.music.ui.player.PlayerExtraActionIds
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Add
-import top.yukonga.miuix.kmp.icon.extended.Album
-import top.yukonga.miuix.kmp.icon.extended.Hide
-import top.yukonga.miuix.kmp.icon.extended.CloudFill
-import top.yukonga.miuix.kmp.icon.extended.ContactsCircle
-import top.yukonga.miuix.kmp.icon.extended.Delete
-import top.yukonga.miuix.kmp.icon.extended.Download
-import top.yukonga.miuix.kmp.icon.extended.Edit
-import top.yukonga.miuix.kmp.icon.extended.Favorites
-import top.yukonga.miuix.kmp.icon.extended.Help
-import top.yukonga.miuix.kmp.icon.extended.Home
-import top.yukonga.miuix.kmp.icon.extended.HorizontalSplit
-import top.yukonga.miuix.kmp.icon.extended.Image
-import top.yukonga.miuix.kmp.icon.extended.Info
-import top.yukonga.miuix.kmp.icon.extended.Link
-import top.yukonga.miuix.kmp.icon.extended.ListView
-import top.yukonga.miuix.kmp.icon.extended.Notes
-import top.yukonga.miuix.kmp.icon.extended.Pin
-import top.yukonga.miuix.kmp.icon.extended.Play
-import top.yukonga.miuix.kmp.icon.extended.Playlist
-import top.yukonga.miuix.kmp.icon.extended.Remove
-import top.yukonga.miuix.kmp.icon.extended.Reset
-import top.yukonga.miuix.kmp.icon.extended.ScreenMirroring
-import top.yukonga.miuix.kmp.icon.extended.Search
-import top.yukonga.miuix.kmp.icon.extended.Share
+import top.yukonga.miuix.kmp.icon.glass.Add
+import top.yukonga.miuix.kmp.icon.glass.Album
+import top.yukonga.miuix.kmp.icon.glass.Hide
+import top.yukonga.miuix.kmp.icon.glass.Cloud
+import top.yukonga.miuix.kmp.icon.glass.ContactsCircle
+import top.yukonga.miuix.kmp.icon.glass.Delete
+import top.yukonga.miuix.kmp.icon.glass.Download
+import top.yukonga.miuix.kmp.icon.glass.Edit
+import top.yukonga.miuix.kmp.icon.glass.FavoriteOutline
+import top.yukonga.miuix.kmp.icon.glass.Help
+import top.yukonga.miuix.kmp.icon.glass.HomeOutline
+import top.yukonga.miuix.kmp.icon.glass.HorizontalSplit
+import top.yukonga.miuix.kmp.icon.glass.ImageOutline
+import top.yukonga.miuix.kmp.icon.glass.Info
+import top.yukonga.miuix.kmp.icon.glass.Link
+import top.yukonga.miuix.kmp.icon.glass.ListView
+import top.yukonga.miuix.kmp.icon.glass.NotesOutline
+import top.yukonga.miuix.kmp.icon.glass.Pin
+import top.yukonga.miuix.kmp.icon.glass.Play
+import top.yukonga.miuix.kmp.icon.glass.Playlist
+import top.yukonga.miuix.kmp.icon.glass.Remove
+import top.yukonga.miuix.kmp.icon.glass.Reset
+import top.yukonga.miuix.kmp.icon.glass.ScreenMirroring
+import top.yukonga.miuix.kmp.icon.glass.Search
+import top.yukonga.miuix.kmp.icon.glass.Share
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
-import top.yukonga.miuix.kmp.icon.extended.Show
-import top.yukonga.miuix.kmp.icon.extended.Stopwatch
-import top.yukonga.miuix.kmp.icon.extended.Timer
-import top.yukonga.miuix.kmp.icon.extended.Tune
-import top.yukonga.miuix.kmp.icon.extended.Unpin
-import top.yukonga.miuix.kmp.icon.extended.VolumeUp
+import top.yukonga.miuix.kmp.icon.glass.Show
+import top.yukonga.miuix.kmp.icon.glass.Stopwatch
+import top.yukonga.miuix.kmp.icon.glass.Timer
+import top.yukonga.miuix.kmp.icon.glass.Tune
+import top.yukonga.miuix.kmp.icon.glass.Unpin
+import top.yukonga.miuix.kmp.icon.glass.VolumeUp
 
 // HyperOS 风格星星图标（对应 drawable/ic_rating_star_fill）
 private val MenuRatingStarIcon: ImageVector by lazy {
@@ -427,63 +427,64 @@ private val MenuEqualizerIcon: ImageVector by lazy {
 
 internal fun actionMenuIcon(id: String): ImageVector? = when (id) {
     ActionMenuIds.ADD_TO_PLAYLIST -> AddToPlaylistVectorIcon
-    ActionMenuIds.ADD_TO_QUEUE -> MiuixIcons.Regular.Playlist
+    ActionMenuIds.ADD_TO_QUEUE -> MiuixIcons.Glass.Playlist
     ActionMenuIds.PLAY_NEXT -> PlayNextListIcon
-    ActionMenuIds.SHARE -> MiuixIcons.Regular.Share
-    ActionMenuIds.SPECTRUM -> MiuixIcons.Regular.Tune
-    ActionMenuIds.AI -> MiuixIcons.Regular.Help
-    ActionMenuIds.INFO -> MiuixIcons.Regular.Info
+    ActionMenuIds.SHARE -> MiuixIcons.Glass.Share
+    ActionMenuIds.SPECTRUM -> MiuixIcons.Glass.Tune
+    ActionMenuIds.AI -> MiuixIcons.Glass.Help
+    ActionMenuIds.INFO -> MiuixIcons.Glass.Info
     ActionMenuIds.RATING -> MenuRatingStarIcon
-    ActionMenuIds.EDIT_TAGS -> MiuixIcons.Regular.Edit
-    ActionMenuIds.LYRIC_TIMING -> MiuixIcons.Regular.Notes
+    ActionMenuIds.EDIT_TAGS -> MiuixIcons.Glass.Edit
+    ActionMenuIds.LYRIC_TIMING -> MiuixIcons.Glass.NotesOutline
     ActionMenuIds.AUDIO_TOOLS -> MenuAudioToolsIcon
-    ActionMenuIds.REMOVE_FROM_PLAYLIST -> MiuixIcons.Regular.Remove
-    ActionMenuIds.REMOVE_FROM_RECENT_PLAYBACK -> MiuixIcons.Regular.Delete
-    ActionMenuIds.DELETE_SINGLE_RECENT_PLAYBACK -> MiuixIcons.Regular.Delete
-    ActionMenuIds.CLEAR_RECENT_PLAYBACK -> MiuixIcons.Regular.Delete
-    ActionMenuIds.DELETE -> MiuixIcons.Regular.Delete
-    ActionMenuIds.AUDIO_OUTPUT -> MiuixIcons.Regular.VolumeUp
-    ActionMenuIds.CASTING -> MiuixIcons.Regular.ScreenMirroring
-    ActionMenuIds.AB_REPEAT -> MiuixIcons.Regular.Reset
-    ActionMenuIds.REMOTE_QUALITY -> MiuixIcons.Regular.CloudFill
-    ActionMenuIds.LANDSCAPE -> MiuixIcons.Regular.HorizontalSplit
+    ActionMenuIds.REMOVE_FROM_PLAYLIST -> MiuixIcons.Glass.Remove
+    ActionMenuIds.REMOVE_FROM_RECENT_PLAYBACK -> MiuixIcons.Glass.Delete
+    ActionMenuIds.DELETE_SINGLE_RECENT_PLAYBACK -> MiuixIcons.Glass.Delete
+    ActionMenuIds.CLEAR_RECENT_PLAYBACK -> MiuixIcons.Glass.Delete
+    ActionMenuIds.DELETE -> MiuixIcons.Glass.Delete
+    ActionMenuIds.AUDIO_OUTPUT -> MiuixIcons.Glass.VolumeUp
+    ActionMenuIds.CASTING -> MiuixIcons.Glass.ScreenMirroring
+    ActionMenuIds.AB_REPEAT -> MiuixIcons.Glass.Reset
+    ActionMenuIds.REMOTE_QUALITY -> MiuixIcons.Glass.Cloud
+    ActionMenuIds.LANDSCAPE -> MiuixIcons.Glass.HorizontalSplit
     ActionMenuIds.POSTER_WALL -> com.ella.music.ui.poster.PosterWallIcon
-    ActionMenuIds.LYRICS_DISPLAY -> MiuixIcons.Regular.Notes
-    ActionMenuIds.MINI_LYRICS_STYLE -> MiuixIcons.Regular.Notes
-    ActionMenuIds.DYNAMIC_COVER -> MiuixIcons.Regular.Image
+    ActionMenuIds.LYRIC_THEATER -> com.ella.music.ui.poster.PosterWallIcon
+    ActionMenuIds.LYRICS_DISPLAY -> MiuixIcons.Glass.NotesOutline
+    ActionMenuIds.MINI_LYRICS_STYLE -> MiuixIcons.Glass.NotesOutline
+    ActionMenuIds.DYNAMIC_COVER -> MiuixIcons.Glass.ImageOutline
     ActionMenuIds.VISUALIZER -> MenuVisualizerIcon
-    ActionMenuIds.ONLINE_LYRICS -> MiuixIcons.Regular.Search
-    ActionMenuIds.LYRIC_OFFSET -> MiuixIcons.Regular.Timer
+    ActionMenuIds.ONLINE_LYRICS -> MiuixIcons.Glass.Search
+    ActionMenuIds.LYRIC_OFFSET -> MiuixIcons.Glass.Timer
     ActionMenuIds.SPEED -> MaterialSpeedIcon
     ActionMenuIds.EQUALIZER -> MenuEqualizerIcon
     ActionMenuIds.TIMER -> MenuSleepTimerIcon
-    ActionMenuIds.KEEP_SCREEN_ON -> MiuixIcons.Regular.Show
-    ActionMenuIds.DOWNLOAD_MV, ActionMenuIds.DOWNLOAD -> MiuixIcons.Regular.Download
+    ActionMenuIds.KEEP_SCREEN_ON -> MiuixIcons.Glass.Show
+    ActionMenuIds.DOWNLOAD_MV, ActionMenuIds.DOWNLOAD -> MiuixIcons.Glass.Download
     ActionMenuIds.VIEW_MV -> MenuMusicVideoIcon
-    ActionMenuIds.SONG_COMMENTS, ActionMenuIds.MV_COMMENTS, ActionMenuIds.SONG_WIKI -> MiuixIcons.Regular.Notes
-    PlayerExtraActionIds.LYRIC_SHARE -> MiuixIcons.Regular.Notes
+    ActionMenuIds.SONG_COMMENTS, ActionMenuIds.MV_COMMENTS, ActionMenuIds.SONG_WIKI -> MiuixIcons.Glass.NotesOutline
+    PlayerExtraActionIds.LYRIC_SHARE -> MiuixIcons.Glass.NotesOutline
     else -> null
 }
 
 internal object ActionMenuCommonIcons {
-    val add = MiuixIcons.Regular.Add
-    val album = MiuixIcons.Regular.Album
-    val artist = MiuixIcons.Regular.ContactsCircle
-    val block = MiuixIcons.Regular.Hide
-    val delete = MiuixIcons.Regular.Delete
-    val download = MiuixIcons.Regular.Download
-    val edit = MiuixIcons.Regular.Edit
-    val favorites = MiuixIcons.Regular.Favorites
-    val home = MiuixIcons.Regular.Home
-    val info = MiuixIcons.Regular.Info
-    val link = MiuixIcons.Regular.Link
-    val list = MiuixIcons.Regular.ListView
-    val notes = MiuixIcons.Regular.Notes
-    val pin = MiuixIcons.Regular.Pin
-    val play = MiuixIcons.Regular.Play
-    val playlist = MiuixIcons.Regular.Playlist
-    val share = MiuixIcons.Regular.Share
-    val stopwatch = MiuixIcons.Regular.Stopwatch
-    val tune = MiuixIcons.Regular.Tune
-    val unpin = MiuixIcons.Regular.Unpin
+    val add = MiuixIcons.Glass.Add
+    val album = MiuixIcons.Glass.Album
+    val artist = MiuixIcons.Glass.ContactsCircle
+    val block = MiuixIcons.Glass.Hide
+    val delete = MiuixIcons.Glass.Delete
+    val download = MiuixIcons.Glass.Download
+    val edit = MiuixIcons.Glass.Edit
+    val favorites = MiuixIcons.Glass.FavoriteOutline
+    val home = MiuixIcons.Glass.HomeOutline
+    val info = MiuixIcons.Glass.Info
+    val link = MiuixIcons.Glass.Link
+    val list = MiuixIcons.Glass.ListView
+    val notes = MiuixIcons.Glass.NotesOutline
+    val pin = MiuixIcons.Glass.Pin
+    val play = MiuixIcons.Glass.Play
+    val playlist = MiuixIcons.Glass.Playlist
+    val share = MiuixIcons.Glass.Share
+    val stopwatch = MiuixIcons.Glass.Stopwatch
+    val tune = MiuixIcons.Glass.Tune
+    val unpin = MiuixIcons.Glass.Unpin
 }

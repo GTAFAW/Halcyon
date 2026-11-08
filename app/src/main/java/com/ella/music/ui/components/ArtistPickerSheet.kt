@@ -32,7 +32,7 @@ import com.ella.music.viewmodel.MainViewModel
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Music
+import top.yukonga.miuix.kmp.icon.glass.Music
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
@@ -121,7 +121,7 @@ private fun ArtistPickerRow(
                 )
             } else {
                 Icon(
-                    imageVector = MiuixIcons.Regular.Music,
+                    imageVector = MiuixIcons.Glass.Music,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.primary,
                     modifier = Modifier.size(22.dp)

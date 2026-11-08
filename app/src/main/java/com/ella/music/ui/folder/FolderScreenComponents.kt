@@ -31,14 +31,14 @@ import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.basic.ArrowRight
-import top.yukonga.miuix.kmp.icon.extended.Back
+import top.yukonga.miuix.kmp.icon.glass.ChevronForward
+import com.ella.music.ui.components.GlassChevronBackwardIcon
 import androidx.compose.foundation.layout.PaddingValues
 import com.ella.music.ui.components.LocalSettingsCardFrosting
 import com.ella.music.ui.components.frostedCardColor
 import com.ella.music.ui.components.frostedCardModifier
-import top.yukonga.miuix.kmp.icon.extended.Refresh
-import top.yukonga.miuix.kmp.icon.extended.Pin
+import top.yukonga.miuix.kmp.icon.glass.Refresh
+import com.ella.music.ui.components.TextWithEndPin
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
@@ -82,28 +82,15 @@ internal fun FolderListRow(
         ) {
             FolderHierarchyCover(folder, Modifier.size((42 * scale).dp))
             Column(modifier = Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = folder.name,
-                        fontSize = (17 * scale).sp,
-                        lineHeight = (22 * scale).sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MiuixTheme.colorScheme.onSurface,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false)
-                    )
-                    if (isPinned) {
-                        Icon(
-                            imageVector = MiuixIcons.Regular.Pin,
-                            contentDescription = stringResource(R.string.common_pin_to_top),
-                            tint = MiuixTheme.colorScheme.primary,
-                            modifier = Modifier
-                                .padding(start = 6.dp)
-                                .size(16.dp)
-                        )
-                    }
-                }
+                TextWithEndPin(
+                    text = folder.name,
+                    pinned = isPinned,
+                    fontSize = (17 * scale).sp,
+                    lineHeight = (22 * scale).sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MiuixTheme.colorScheme.onSurface,
+                    maxLines = 2
+                )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = "${folder.summaryFor(context, sortMode)} · ${folder.path}",
@@ -115,7 +102,7 @@ internal fun FolderListRow(
                 )
             }
             Icon(
-                imageVector = MiuixIcons.Basic.ArrowRight,
+                imageVector = MiuixIcons.Glass.ChevronForward,
                 contentDescription = null,
                 tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 modifier = Modifier.size(22.dp)
@@ -153,7 +140,7 @@ internal fun NeteaseDownloadsEntryCard(onClick: () -> Unit) {
                 )
             }
             Icon(
-                imageVector = MiuixIcons.Basic.ArrowRight,
+                imageVector = MiuixIcons.Glass.ChevronForward,
                 contentDescription = null,
                 tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 modifier = Modifier.size(20.dp)
@@ -197,7 +184,7 @@ internal fun LibraryAnalysisEntryCard(onClick: () -> Unit) {
                 )
             }
             Icon(
-                imageVector = MiuixIcons.Basic.ArrowRight,
+                imageVector = MiuixIcons.Glass.ChevronForward,
                 contentDescription = null,
                 tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 modifier = Modifier.size(20.dp)
@@ -253,7 +240,7 @@ internal fun WebDavBrowserCard(
                 if (canGoParent) {
                     IconButton(onClick = onGoParent) {
                         Icon(
-                            imageVector = MiuixIcons.Regular.Back,
+                            imageVector = GlassChevronBackwardIcon,
                             contentDescription = stringResource(R.string.folder_parent),
                             tint = MiuixTheme.colorScheme.onSurface
                         )
@@ -261,7 +248,7 @@ internal fun WebDavBrowserCard(
                 }
                 IconButton(onClick = onRefresh) {
                     Icon(
-                        imageVector = MiuixIcons.Regular.Refresh,
+                        imageVector = MiuixIcons.Glass.Refresh,
                         contentDescription = stringResource(R.string.library_refresh),
                         tint = MiuixTheme.colorScheme.onSurface
                     )

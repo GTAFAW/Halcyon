@@ -32,9 +32,9 @@ import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.Slider
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.basic.ArrowRight
-import top.yukonga.miuix.kmp.icon.basic.Check
-import top.yukonga.miuix.kmp.icon.extended.Delete
+import top.yukonga.miuix.kmp.icon.glass.ChevronForward
+import top.yukonga.miuix.kmp.icon.glass.Ok
+import top.yukonga.miuix.kmp.icon.glass.Delete
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
@@ -164,7 +164,7 @@ internal fun SystemFontEntryCard(
                 }
             }
             Icon(
-                imageVector = MiuixIcons.Basic.ArrowRight,
+                imageVector = MiuixIcons.Glass.ChevronForward,
                 contentDescription = null,
                 tint = MiuixTheme.colorScheme.primary,
                 modifier = Modifier.size(22.dp)
@@ -224,7 +224,7 @@ internal fun FontChoiceItem(
             }
             if (selected) {
                 Icon(
-                    imageVector = MiuixIcons.Basic.Check,
+                    imageVector = MiuixIcons.Glass.Ok,
                     contentDescription = null,
                     tint = MiuixTheme.colorScheme.primary,
                     modifier = Modifier.size(22.dp)
@@ -235,7 +235,7 @@ internal fun FontChoiceItem(
                 Spacer(modifier = Modifier.width(12.dp))
                 IconButton(onClick = onDelete) {
                     Icon(
-                        imageVector = MiuixIcons.Regular.Delete,
+                        imageVector = MiuixIcons.Glass.Delete,
                         contentDescription = stringResource(R.string.common_delete),
                         tint = MiuixTheme.colorScheme.primary,
                         modifier = Modifier.size(22.dp)

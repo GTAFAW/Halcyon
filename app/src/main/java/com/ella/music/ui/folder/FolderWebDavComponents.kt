@@ -38,11 +38,11 @@ import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.basic.ArrowRight
-import top.yukonga.miuix.kmp.icon.extended.Add
-import top.yukonga.miuix.kmp.icon.extended.Delete
-import top.yukonga.miuix.kmp.icon.extended.Folder
-import top.yukonga.miuix.kmp.icon.extended.Play
+import top.yukonga.miuix.kmp.icon.glass.ChevronForward
+import top.yukonga.miuix.kmp.icon.glass.Add
+import top.yukonga.miuix.kmp.icon.glass.Delete
+import top.yukonga.miuix.kmp.icon.glass.FolderOutline
+import top.yukonga.miuix.kmp.icon.glass.Play
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import java.util.Locale
 
@@ -76,7 +76,7 @@ internal fun WebDavItemRow(
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Icon(
-                imageVector = MiuixIcons.Regular.Folder,
+                imageVector = MiuixIcons.Glass.FolderOutline,
                 contentDescription = null,
                 tint = MiuixTheme.colorScheme.primary,
                 modifier = Modifier.size(22.dp)
@@ -99,7 +99,7 @@ internal fun WebDavItemRow(
             }
             IconButton(onClick = onClick) {
                 Icon(
-                    imageVector = if (item.isDirectory) MiuixIcons.Basic.ArrowRight else MiuixIcons.Regular.Play,
+                    imageVector = if (item.isDirectory) MiuixIcons.Glass.ChevronForward else MiuixIcons.Glass.Play,
                     contentDescription = if (item.isDirectory) stringResource(R.string.common_open) else stringResource(R.string.common_play),
                     tint = MiuixTheme.colorScheme.onSurface
                 )
@@ -107,7 +107,7 @@ internal fun WebDavItemRow(
             if (!item.isDirectory) {
                 IconButton(onClick = onAddToQueue) {
                     Icon(
-                        imageVector = MiuixIcons.Regular.Add,
+                        imageVector = MiuixIcons.Glass.Add,
                         contentDescription = stringResource(R.string.common_add_to_queue),
                         tint = MiuixTheme.colorScheme.onSurface
                     )
@@ -204,7 +204,7 @@ internal fun WebDavSettingsDialog(
                             }
                         ) {
                             Icon(
-                                imageVector = MiuixIcons.Regular.Delete,
+                                imageVector = MiuixIcons.Glass.Delete,
                                 contentDescription = stringResource(R.string.common_delete),
                                 tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                                 modifier = Modifier.size(20.dp)
@@ -253,7 +253,7 @@ private fun EllaMiuixListLikeAddHeaderButton(
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Icon(
-            imageVector = MiuixIcons.Regular.Add,
+            imageVector = MiuixIcons.Glass.Add,
             contentDescription = text,
             tint = MiuixTheme.colorScheme.primary,
             modifier = Modifier.size(22.dp)

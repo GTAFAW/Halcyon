@@ -67,7 +67,7 @@ import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Play
+import top.yukonga.miuix.kmp.icon.glass.Play
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -358,7 +358,7 @@ private fun HomeShortcutTile(
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = tile.icon ?: MiuixIcons.Regular.Play,
+                    imageVector = tile.icon ?: MiuixIcons.Glass.Play,
                     contentDescription = null,
                     tint = accent,
                     modifier = Modifier.size(27.dp)

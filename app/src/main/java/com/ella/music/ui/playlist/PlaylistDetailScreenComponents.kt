@@ -28,44 +28,52 @@ import com.ella.music.ui.components.EllaSearchBar
 import com.ella.music.ui.components.EllaSmallTopAppBar
 import com.ella.music.ui.components.AddToPlaylistActionIcon
 import com.ella.music.ui.components.PlayNextActionIcon
+import com.ella.music.ui.components.SelectionBatchEditButton
 import com.ella.music.ui.components.ellaPageBackground
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.basic.Search
-import top.yukonga.miuix.kmp.icon.extended.Back
-import top.yukonga.miuix.kmp.icon.extended.Delete
-import top.yukonga.miuix.kmp.icon.extended.SelectAll
-import top.yukonga.miuix.kmp.icon.extended.Share
+import top.yukonga.miuix.kmp.icon.glass.Search
+import com.ella.music.ui.components.GlassChevronBackwardIcon
+import top.yukonga.miuix.kmp.icon.glass.Delete
+import top.yukonga.miuix.kmp.icon.glass.SelectAll
+import top.yukonga.miuix.kmp.icon.glass.Share
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
 internal fun PlaylistDetailTopBar(
+    backdrop: top.yukonga.miuix.kmp.blur.Backdrop? = null,
     title: String,
     selectionMode: Boolean,
     showRemoveSelected: Boolean,
     showExport: Boolean,
     showRatingFilter: Boolean,
     showFavoriteFilter: Boolean,
+    hasUnratedSongs: Boolean = true,
     ratingFilter: com.ella.music.ui.home.HomeRatingFilterSelection,
     onRatingFilterChange: (com.ella.music.ui.home.HomeRatingFilterSelection) -> Unit,
     onNavigationClick: () -> Unit,
+    onBatchEditSelectedClick: () -> Unit,
     onPlayNextSelectedClick: () -> Unit,
     onAddSelectedClick: () -> Unit,
     onRemoveSelectedClick: () -> Unit,
     onSearchClick: () -> Unit,
     onExportClick: () -> Unit,
     onSelectionModeClick: () -> Unit,
-    onDoubleTapTitle: (() -> Unit)? = null
+    onDoubleTapTitle: (() -> Unit)? = null,
+    surfaceAlpha: Float = 1f,
+    bottomContent: @Composable () -> Unit = {}
 ) {
     EllaSmallTopAppBar(
+        backdrop = backdrop,
         title = title,
         color = ellaPageBackground(),
+        surfaceAlpha = surfaceAlpha,
         // Keep the double-tap title hit target clear of every action. The rating and favorite
         // buttons are the left-most actions, so the old two-button inset covered them (#267).
         titleEndPadding = if (selectionMode) {
-            168.dp
+            216.dp
         } else {
             (24 + 48 * (
                 2 + (if (showExport) 1 else 0) +
@@ -73,10 +81,11 @@ internal fun PlaylistDetailTopBar(
                 )).dp
         },
         onDoubleTapTitle = onDoubleTapTitle,
+        bottomContent = bottomContent,
         navigationIcon = {
             IconButton(onClick = onNavigationClick) {
                 Icon(
-                    imageVector = MiuixIcons.Regular.Back,
+                    imageVector = GlassChevronBackwardIcon,
                     contentDescription = stringResource(R.string.common_back),
                     tint = MiuixTheme.colorScheme.onSurface
                 )
@@ -84,6 +93,7 @@ internal fun PlaylistDetailTopBar(
         },
         actions = {
             if (selectionMode) {
+                SelectionBatchEditButton(onClick = onBatchEditSelectedClick)
                 IconButton(onClick = onPlayNextSelectedClick) {
                     PlayNextActionIcon(
                         contentDescription = stringResource(R.string.song_more_play_next),
@@ -99,7 +109,7 @@ internal fun PlaylistDetailTopBar(
                 if (showRemoveSelected) {
                     IconButton(onClick = onRemoveSelectedClick) {
                         Icon(
-                            imageVector = MiuixIcons.Regular.Delete,
+                            imageVector = MiuixIcons.Glass.Delete,
                             contentDescription = stringResource(R.string.common_delete),
                             tint = Color(0xFFE5484D),
                             modifier = Modifier.size(24.dp)
@@ -112,12 +122,13 @@ internal fun PlaylistDetailTopBar(
                         selection = ratingFilter,
                         onSelectionChange = onRatingFilterChange,
                         showFavorite = showFavoriteFilter,
-                        showRating = showRatingFilter
+                        showRating = showRatingFilter,
+                        hasUnrated = hasUnratedSongs
                     )
                 }
                 IconButton(onClick = onSelectionModeClick) {
                     Icon(
-                        imageVector = MiuixIcons.Regular.SelectAll,
+                        imageVector = MiuixIcons.Glass.SelectAll,
                         contentDescription = stringResource(R.string.common_multi_select),
                         tint = MiuixTheme.colorScheme.onSurface,
                         modifier = Modifier.size(24.dp)
@@ -125,7 +136,7 @@ internal fun PlaylistDetailTopBar(
                 }
                 IconButton(onClick = onSearchClick) {
                     Icon(
-                        imageVector = MiuixIcons.Basic.Search,
+                        imageVector = MiuixIcons.Glass.Search,
                         contentDescription = stringResource(R.string.common_search),
                         tint = MiuixTheme.colorScheme.onSurface,
                         modifier = Modifier.size(24.dp)
@@ -134,7 +145,7 @@ internal fun PlaylistDetailTopBar(
                 if (showExport) {
                     IconButton(onClick = onExportClick) {
                         Icon(
-                            imageVector = MiuixIcons.Regular.Share,
+                            imageVector = MiuixIcons.Glass.Share,
                             contentDescription = stringResource(R.string.playlist_export_title),
                             tint = MiuixTheme.colorScheme.onSurface,
                             modifier = Modifier.size(24.dp)

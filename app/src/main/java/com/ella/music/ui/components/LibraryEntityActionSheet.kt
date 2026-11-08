@@ -11,7 +11,8 @@ import androidx.compose.ui.unit.dp
 import com.ella.music.R
 import com.ella.music.data.ActionMenuIds
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Refresh
+import top.yukonga.miuix.kmp.icon.glass.Refresh
+import top.yukonga.miuix.kmp.icon.glass.Search
 
 data class LibraryEntityAction(
     val title: String,
@@ -26,6 +27,13 @@ object LibraryEntityActions {
     fun pin(isPinned: Boolean, onClick: () -> Unit) = LibraryEntityAction(
         title = stringResource(if (isPinned) R.string.common_unpin else R.string.common_pin_to_top),
         icon = if (isPinned) ActionMenuCommonIcons.unpin else ActionMenuCommonIcons.pin,
+        onClick = onClick
+    )
+
+    @Composable
+    fun searchImage(onClick: () -> Unit) = LibraryEntityAction(
+        title = stringResource(R.string.artist_image_search),
+        icon = MiuixIcons.Glass.Search,
         onClick = onClick
     )
 
@@ -104,7 +112,7 @@ object LibraryEntityActions {
     @Composable
     fun refresh(onClick: () -> Unit) = LibraryEntityAction(
         title = stringResource(R.string.folder_playlist_more_refresh),
-        icon = MiuixIcons.Regular.Refresh,
+        icon = MiuixIcons.Glass.Refresh,
         onClick = onClick
     )
 

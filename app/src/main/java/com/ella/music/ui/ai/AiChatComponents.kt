@@ -30,7 +30,7 @@ import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Play
+import top.yukonga.miuix.kmp.icon.glass.Play
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -82,7 +82,7 @@ internal fun AiChatBubble(
                             modifier = Modifier.size(28.dp)
                         ) {
                             Icon(
-                                imageVector = MiuixIcons.Regular.Play,
+                                imageVector = MiuixIcons.Glass.Play,
                                 contentDescription = "Play",
                                 tint = MiuixTheme.colorScheme.primary,
                                 modifier = Modifier.size(16.dp)

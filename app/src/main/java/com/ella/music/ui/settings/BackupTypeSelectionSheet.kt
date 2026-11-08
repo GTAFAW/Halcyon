@@ -38,7 +38,7 @@ import com.ella.music.ui.components.EllaMiuixSheetActions
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
-import top.yukonga.miuix.kmp.icon.extended.Ok
+import top.yukonga.miuix.kmp.icon.glass.Ok
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 enum class BackupType(val titleRes: Int, val summaryRes: Int) {
@@ -244,7 +244,7 @@ private fun BackupTypeCheckbox(
     ) {
         if (checked) {
             Icon(
-                imageVector = MiuixIcons.Regular.Ok,
+                imageVector = MiuixIcons.Glass.Ok,
                 contentDescription = null,
                 tint = MiuixTheme.colorScheme.onPrimary,
                 modifier = Modifier.size(16.dp)
